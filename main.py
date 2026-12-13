@@ -1,13 +1,13 @@
 from glob import*
-n,=glob('/input/*')
-t=open(n).read().split()[::-1];p=t.pop;p()
-o=open('/output/'+n[7:-2]+'out','w')
+f=glob('/input/*')[0]
+t=open(f).read().split()[:0:-1]
+o=''
 while t:
- r=int(p());u=int(p())+1
- g='#'*u+'#'.join(p()for _ in range(r))+'#'*u
- i=g.index;e=i('E');m={i('S'):0};a=[*m]
- for x in a:
-  for v in(1,-1,u,-u):
-   y=x+v
-   if g[y]!='#'and y not in m:m[y]=m[x]+1;a+=y,
- print(m.get(e,-1),file=o)
+ R=int(t.pop());w=int(t.pop())+1
+ m='#'.join(t.pop()for _ in[0]*R)+'#'*w
+ s=m.find('S');d={s:0};q=[s]
+ for x in q:
+  for y in x+1,x-1,x+w,x-w:
+   if m[y]!='#'and y not in d:d[y]=d[x]+1;q+=y,
+ o+=f"{d.get(m.find('E'),-1)}\n"
+open('/output/'+f[7:-2]+'out','w').write(o)
