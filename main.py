@@ -5,9 +5,9 @@ o=open('/output/'+n[7:-2]+'out','w')
 while t:
  r=int(p());u=int(p())+1
  g='#'*u+'#'.join(p()for _ in range(r))+'#'*u
- i=g.index;e=i('E');d={i('S'):0};q=[*d]
- for x in q:
+ i=g.index;e=i('E');m={i('S'):0};a=[*m]
+ for x in a:
   for v in(1,-1,u,-u):
    y=x+v
-   if g[y]!='#'and y not in d:d[y]=d[x]+1;q+=y,
- print(d.get(e,-1),file=o)
+   if g[y]!='#'and y not in m:m[y]=m[x]+1;a+=y,
+ print(m.get(e,-1),file=o)
